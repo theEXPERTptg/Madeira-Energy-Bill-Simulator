@@ -1,0 +1,526 @@
+/* --- 1. MAIN LAYOUT --- */
+body {
+    margin: 0;
+    font-family: 'Baloo 2', cursive;
+    background-color: black;
+    color: white;
+}
+
+.results-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    padding-bottom: 80px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.results-box {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    width: 95%;
+    max-width: 1200px;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #444;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* --- 2. HEADER SECTION --- */
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 15px;
+}
+
+.header-row h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #ffd700;
+    flex: 1;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #555;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.back-btn:hover {
+    background: white;
+    color: black;
+}
+
+.main-menu-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #555;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #ffd700;
+}
+
+.main-menu-btn:hover {
+    background: #ffd700;
+    color: black;
+    border-color: #ffd700;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* --- 3. TARIFF COMPARISON GRID --- */
+.tariff-section {
+
+}
+
+.tariff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+
+    align-items: flex-start;
+}
+
+/* --- 4. TARIFF CARD STYLES --- */
+.tariff-card {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    transition: border-color 0.2s;
+}
+
+/* Only animate border/hover, not layout shifts */
+.tariff-card:hover {
+    border-color: #ffd700;
+}
+
+
+/* Best Deal Highlight */
+.tariff-card.best-option {
+    border: 2px solid #4caf50;
+    background-color: rgba(76, 175, 80, 0.05);
+}
+
+/* "BEST DEAL" Badge */
+.best-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #4caf50;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.tariff-name {
+    font-size: 1.2rem;
+    color: #ffd700; /* Gold */
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+}
+
+/* Price Row (Summer / Winter) */
+.price-display {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.price-item {
+    text-align: center;
+}
+
+.price-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+.price-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* --- 5. DROPDOWN DETAILS ("See More") --- */
+.see-more-btn {
+    background: transparent;
+    border: 1px dashed #666;
+    color: #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    margin-top: auto; /* Pushes button to bottom of card */
+    width: 100%;
+}
+
+.see-more-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    border-color: #999;
+}
+
+/* The Hidden Details Container */
+.details-container {
+    display: none; /* Hidden by default */
+    background-color: rgba(0, 0, 0, 0.3);
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    animation: slideDown 0.3s ease;
+    border: 1px solid #333;
+}
+
+/* JavaScript adds this class to show the box */
+.details-container.show {
+    display: block;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.detail-label {
+    color: #aaa;
+}
+
+.detail-val {
+    color: white;
+    font-weight: bold;
+}
+
+/* Animation for Dropdown */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 6. CHARTS GRID --- */
+.season-header {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.season-header.summer { color: #ff9800; }
+.season-header.winter { color: #00bcd4; }
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two big columns */
+    gap: 40px;
+}
+.graph-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 5px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid #444;
+}
+
+.control-label {
+    color: #aaa;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.graph-btn {
+    background: transparent;
+    border: 1px solid #666;
+    color: #ccc;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.graph-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.graph-btn.active {
+    background-color: #ffd700;
+    color: black;
+    border-color: #ffd700;
+}
+
+/* --- LEGEND --- */
+.graph-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.green { background-color: #2f7e31; }
+.dot.yellow { background-color: #baab26; }
+.dot.red { background-color: #b33229; }
+.dot.blue { background-color: #17679e; }
+
+.season-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.charts-grid {
+    display: grid;
+    /* Automatically fits columns.
+       If 1 graph -> Centered big graph.
+       If 2 graphs -> Side by side.
+       If 6 graphs -> 3 columns or 2 columns based on screen. */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+}
+
+.chart-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+.chart-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #ddd;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    text-align: center;
+}
+
+.canvas-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.subtitle-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    margin-bottom: 0; /* Override default margin */
+    margin-right: 10px;
+}
+
+.info-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    margin-left: 8px;
+}
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background-color: #555;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.info-icon-wrapper:hover .info-icon {
+    background-color: #ffd700;
+    color: black;
+}
+
+/* Tooltip Box */
+.info-tooltip {
+    visibility: hidden;
+    width: 300px;
+    background-color: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    text-align: left;
+    border-radius: 8px;
+    padding: 15px;
+    position: absolute;
+    z-index: 100;
+
+    /* CHANGED: Show BELOW the icon */
+    top: 135%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    opacity: 0;
+    transition: opacity 0.3s;
+    border: 1px solid #777;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Tooltip Arrow */
+.info-tooltip::after {
+    content: "";
+    position: absolute;
+
+    /* CHANGED: Arrow sits on TOP of the box */
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+
+    /* CHANGED: Arrow points UP (Bottom color is the box color) */
+    border-color: transparent transparent rgba(0, 0, 0, 0.95) transparent;
+}
+
+.info-icon-wrapper:hover .info-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltip-title {
+    color: #ffd700;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.tooltip-list {
+    margin: 5px 0 10px 0;
+    padding-left: 20px;
+    color: #ccc;
+}
+
+.tooltip-hint {
+    font-style: italic;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* --- OVERFLOW TOOLTIP --- */
+.overflow-tooltip {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background: #ff9800;
+    color: black;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-weight: bold;
+    cursor: help;
+    z-index: 10;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Hide it when the specific class is present */
+.overflow-tooltip.hidden {
+    display: none !important;
+}
+
+/* Tooltip Hover Text */
+.overflow-tooltip:hover::after {
+    content: "⚠️ Values include spillover from the previous day. For Weekdays, Sunday night usage is averaged (divided by 5).";
+    position: absolute;
+    right: 30px;
+    top: 0;
+    width: 200px;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    border: 1px solid #777;
+    pointer-events: none;
+    text-align: left;
+}
+
+/* --- 7. MOBILE RESPONSIVENESS --- */
+@media (max-width: 900px) {
+    /* Stack the chart columns vertically */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

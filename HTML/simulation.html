@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation - Smart Energy Madeira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style-landing-page.css">
+    <link rel="stylesheet" href="../CSS/style-simulation.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../Images/SmartEnergyMadeira_logo_Upscaled.png" alt="Logo" class="logo">
+        </a>
+    </div>
+</header>
+
+<section class="simulation-wrapper">
+
+    <div class="simulation-layout-row">
+
+        <div class="main-column">
+
+            <div class="simulation-box">
+
+                <div class="simulation-header">
+                    <a href="selectAppliances.html" class="back-btn">← Back to Selection</a>
+                    <div class="nav-buttons-group">
+                        <button class="nav-btn prev-btn" id="top-prev-btn" style="display:none;">← Previous</button>
+                        <button class="nav-btn next-btn" id="top-next-btn">Next Question ➜</button>
+                    </div>
+                </div>
+
+                <h1 id="question-title">Kitchen Lighting</h1>
+
+                <div class="form-container">
+                    <div class="form-step active" id="step-1">
+
+                        <div class="step-content-wrapper">
+
+                            <div class="visual-column">
+                                <div class="carousel-container">
+                                    <button type="button" class="carousel-btn" id="prev-slide-btn">❮</button>
+                                    <div class="carousel-image-wrapper">
+                                        <img id="carousel-image" src="" alt="Carousel Item">
+                                        <div class="carousel-label" id="carousel-label">LED</div>
+                                    </div>
+                                    <button type="button" class="carousel-btn" id="next-slide-btn">❯</button>
+                                </div>
+                            </div>
+
+                            <div class="input-column">
+
+                                <div class="input-row compact-row">
+                                    <div class="input-group third-width">
+                                        <label for="appliance-type-select">Type</label>
+                                        <select id="appliance-type-select"></select>
+                                    </div>
+                                    <div class="input-group third-width">
+                                        <label for="appliance-power-input">Power (W)</label>
+                                        <input type="number" id="appliance-power-input" value="0">
+                                    </div>
+                                    <div class="input-group third-width">
+                                        <label for="appliance-quantity-input">Quantity</label>
+                                        <div class="quantity-wrapper">
+                                            <button type="button" id="qty-minus" class="qty-btn minus">-</button>
+                                            <input type="number" id="appliance-quantity-input" value="1" min="1" readonly>
+                                            <button type="button" id="qty-plus" class="qty-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="regular-mode-container">
+                                    <div class="schedule-tabs" id="schedule-tabs-container">
+                                        <button class="tab-btn active" data-tab="summer">☀️ Summer</button>
+                                        <button class="tab-btn" data-tab="winter">❄️ Winter</button>
+                                    </div>
+
+                                    <div id="tab-summer" class="season-content active">
+                                        <div class="day-section">
+                                            <span class="day-label">Monday - Friday
+                                                <div id="tooltip-summer-weekday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-summer-weekday" class="slots-container"></div>
+                                                <div class="btn-row">
+                                                    <button class="add-btn small" data-target="slots-summer-weekday">+ Add Time</button>
+                                                    <button class="copy-btn" data-source="slots-summer-weekday" data-target="slots-summer-saturday">
+                                                        <span>Copy to Saturday</span> <span class="icon">❐</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-summer-weekday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="day-section">
+                                            <span class="day-label">Saturday
+                                                <div id="tooltip-summer-saturday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-summer-saturday" class="slots-container"></div>
+                                                <div class="btn-row">
+                                                    <button class="add-btn small" data-target="slots-summer-saturday">+ Add Time</button>
+                                                    <button class="copy-btn" data-source="slots-summer-saturday" data-target="slots-summer-sunday">
+                                                        <span>Copy to Sunday</span> <span class="icon">❐</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-summer-saturday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="day-section">
+                                            <span class="day-label">Sunday
+                                                <div id="tooltip-summer-sunday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-summer-sunday" class="slots-container"></div>
+                                                <button class="add-btn small" data-target="slots-summer-sunday">+ Add Time</button>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-summer-sunday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="season-footer">
+                                            <div class="season-actions-row">
+                                                <p>Summer Actions:</p>
+                                                <div class="season-footer-btns">
+                                                    <button class="copy-season-btn" data-source-season="summer" data-target-season="winter">
+                                                        <span>Copy Schedule to Winter</span> <span class="icon">❄️</span>
+                                                    </button>
+                                                    <button class="switch-season-btn" data-target-tab="winter">
+                                                        <span>Go to Winter</span> <span class="icon">➜</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="nav-buttons-group">
+                                                <button class="nav-btn prev-btn" id="bottom-prev-btn">← Previous</button>
+                                                <button class="nav-btn next-btn" id="bottom-next-btn">Next Question ➜</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="tab-winter" class="season-content">
+                                        <div class="day-section">
+                                            <span class="day-label">Monday - Friday
+                                                <div id="tooltip-winter-weekday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-winter-weekday" class="slots-container"></div>
+                                                <div class="btn-row">
+                                                    <button class="add-btn small" data-target="slots-winter-weekday">+ Add Time</button>
+                                                    <button class="copy-btn" data-source="slots-winter-weekday" data-target="slots-winter-saturday">
+                                                        <span>Copy to Saturday</span> <span class="icon">❐</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-winter-weekday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="day-section">
+                                            <span class="day-label">Saturday
+                                                <div id="tooltip-winter-saturday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-winter-saturday" class="slots-container"></div>
+                                                <div class="btn-row">
+                                                    <button class="add-btn small" data-target="slots-winter-saturday">+ Add Time</button>
+                                                    <button class="copy-btn" data-source="slots-winter-saturday" data-target="slots-winter-sunday">
+                                                        <span>Copy to Sunday</span> <span class="icon">❐</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-winter-saturday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="day-section">
+                                            <span class="day-label">Sunday
+                                                <div id="tooltip-winter-sunday" class="overflow-tooltip hidden">?</div>
+                                            </span>
+                                            <div class="schedule-input-col">
+                                                <div id="slots-winter-sunday" class="slots-container"></div>
+                                                <button class="add-btn small" data-target="slots-winter-sunday">+ Add Time</button>
+                                            </div>
+                                            <div class="schedule-chart-col">
+                                                <canvas id="chart-winter-sunday"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="season-footer">
+                                            <div class="season-actions-row">
+                                                <p>Winter Actions:</p>
+                                                <div class="season-footer-btns">
+                                                    <button class="copy-season-btn" data-source-season="winter" data-target-season="summer">
+                                                        <span>Copy Schedule to Summer</span> <span class="icon">☀️</span>
+                                                    </button>
+                                                    <button class="switch-season-btn" data-target-tab="summer">
+                                                        <span>Go to Summer</span> <span class="icon">➜</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="nav-buttons-group">
+                                                <button class="nav-btn prev-btn" id="bottom-prev-btn-2">← Previous</button>
+                                                <button class="nav-btn next-btn" id="bottom-next-btn-2">Next Question ➜</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="occasional-mode-container" class="hidden">
+                                    <div class="occasional-box">
+                                        <h3>Build your habits</h3>
+
+                                        <div class="sentence-builder">
+                                            <span>In the</span>
+                                            <select id="habit-season" class="inline-input">
+                                                <option value="year">Whole Year</option>
+                                                <option value="summer">Summer</option>
+                                                <option value="winter">Winter</option>
+                                            </select>
+                                            <span id="text-usage-context">, I use this</span>
+                                            <input type="number" id="habit-freq" class="inline-input small" value="1" min="1">
+                                            <span id="text-freq-unit">times per</span>
+                                            <select id="habit-period" class="inline-input">
+                                                <option value="week">Week</option>
+                                                <option value="month">Month</option>
+                                            </select>
+                                            <span id="habit-day-text">on</span>
+                                            <select id="habit-day" class="inline-input">
+                                                <option value="weekday">Weekdays</option>
+                                                <option value="saturday">Saturdays</option>
+                                                <option value="sunday">Sundays</option>
+                                            </select>
+                                            <span>at</span>
+                                            <input type="time" id="habit-time" class="inline-input" value="19:00">
+
+                                            <span id="duration-input-group">
+                                                <span>for</span>
+                                                <input type="number" id="habit-duration" class="inline-input small" value="30" min="1">
+                                                <span>minutes.</span>
+                                            </span>
+
+                                            <span id="dishwasher-input-group" class="hidden">
+                                                <span>running</span>
+                                                <select id="habit-program-dish" class="inline-input" style="width: auto; min-width: 100px;">
+                                                    </select>
+                                                <span>cycle.</span>
+                                            </span>
+
+                                            <span id="ac-input-group" class="hidden">
+                                                <span>set to</span>
+                                                <select id="habit-program-ac" class="inline-input" style="width: auto; min-width: 100px;">
+                                                    </select>
+                                                <span>.</span>
+                                            </span>
+
+                                            <span id="heater-input-group" class="hidden">
+                                            </span>
+
+                                            <button id="add-habit-btn" class="add-habit-btn">+ Add</button>
+                                        </div>
+
+                                        <div class="habits-list" id="habits-list-container">
+                                            <p class="empty-msg">No habits added yet.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="season-footer">
+                                        <div class="nav-buttons-group">
+                                            <button class="nav-btn prev-btn" id="bottom-prev-btn-occ">← Previous</button>
+                                            <button class="nav-btn next-btn" id="bottom-next-btn-occ">Next Question ➜</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--<div class="action-footer" style="margin-top: 30px; text-align: right; border-top: 1px solid #444; padding-top: 20px;">
+                <a href="results.html" class="finish-btn" style="background-color: #2e7d32; color: white; padding: 12px 24px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; display: inline-block;">
+                    Calculate Bill ➜
+                </a>
+            </div> -->
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>My House</h2>
+            </div>
+            <div id="sidebar-menu-content">
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../JS/simulation.js"></script>
+</body>
+</html>

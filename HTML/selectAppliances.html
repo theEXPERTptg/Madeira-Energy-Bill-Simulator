@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Appliances - Smart Energy Madeira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style-landing-page.css">
+    <link rel="stylesheet" href="../CSS/style-selection.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../Images/SmartEnergyMadeira_logo_Upscaled.png" alt="Logo" class="logo">
+        </a>
+    </div>
+</header>
+
+<section class="selection-wrapper">
+    <div class="main-column">
+
+        <div id="step-inventory" class="selection-box active">
+            <h1>Step 1: What do you own?</h1>
+            <p class="subtitle">Select <strong> all </strong> the appliances you have in your home.</p>
+
+<<<<<<< Updated upstream
+            <div class="appliance-grid" id="grid-inventory">
+            </div>
+
+            <div class="action-footer">
+                <button id="btn-to-step2" class="continue-btn" disabled>
+                    Next ➜
+                </button>
+            </div>
+=======
+            <p class="subtitle">Select all the appliances you wish to include in your energy consumption simulation. You can add or remove more later.</p>
+            <subheader>Kitchen Lighting</subheader>
+            <div class="appliance-grid" id="appliance-grid">
+                </div>
+            
+>>>>>>> Stashed changes
+        </div>
+
+        <div id="step-usage" class="selection-box hidden">
+            <h1>Step 2: Regular Habits</h1>
+            <p class="subtitle">Select the appliances you use <strong>everyday from monday to friday</strong> or <strong>atleast once every weekend</strong> (e.g., Fridge, Router, TV). <br> <span style="font-size: 0.9rem; color:#888;">Unselected items will be treated as "Occasional Use" (e.g., Vacuum, Iron, Oven).</span></p>
+
+            <div class="appliance-grid" id="grid-usage">
+            </div>
+
+            <div class="action-footer">
+                <button id="btn-back-step1" class="back-link">← Back</button>
+                <button id="btn-start-sim" class="continue-btn finish">
+                    Start Simulation ➜
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="../JS/selection.js"></script>
+
+</body>
+</html>

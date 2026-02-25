@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Simulations - Smart Energy Madeira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style-landing-page.css">
+    <link rel="stylesheet" href="../CSS/simulationHistory.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="../Images/SmartEnergyMadeira_logo_Upscaled.png" alt="Logo" class="logo">
+            </a>
+        </div>
+    </header>
+
+    <section class="history-wrapper">
+        <div class="history-box">
+            <div class="header-row">
+                <h1>Previous Simulations</h1>
+            </div>
+
+            <div class="simulations-list">
+                <!-- Cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé com botões -->
+    <div class="footer-buttons">
+        <button onclick= "goHome()" class="footer-btn">Exit</button>
+        <button class="footer-btn">Access Data</button>
+        <button class="footer-btn">Settings</button>
+    </div>
+
+
+    <!--SCRIPTS-->
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../JS/simulationHistory.js"></script>
+</body>
+
+</html>

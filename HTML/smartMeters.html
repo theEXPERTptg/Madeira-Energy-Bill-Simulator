@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Smart Meters - Smart Energy Madeira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style-landing-page.css">
+    <link rel="stylesheet" href="../CSS/smartMeters.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="../Images/SmartEnergyMadeira_logo_Upscaled.png" alt="Logo" class="logo">
+            </a>
+        </div>
+    </header>
+
+    <section class="smartmeters-wrapper">
+        <div class="smartmeters-box">
+            <div class="header-row">
+                <h1>Connect Smart Meters</h1>
+                <span class="info-icon-wrapper">
+                    <span class="info-icon">?</span>
+                    <span class="info-tooltip">
+                        Connect your smart meters to track electricity consumption in real-time. Search for available devices and select them to start monitoring your energy usage.
+                    </span>
+                </span>
+            </div>
+
+            <div class="cards-row">
+                <div class="device-container">
+                    <h2>Connect Smart Meters</h2>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search devices...">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="cast-icon">📡</div>
+
+                    <p class="status-text">looking for devices...</p>
+                </div>
+                <div class="device-list-container">
+                    <h2>Select Devices</h2>
+
+                    <div class="device-item">
+                        <span class="device-icon">🧊</span>
+                        <span class="device-name">smart 1ABB</span>
+                        <span class="device-status">✔️</span>
+                    </div>
+
+                    <div class="device-item">
+                        <span class="device-icon">🧺</span>
+                        <span class="device-name">smart 1ABB</span>
+                        <span class="device-status">✔️</span>
+                    </div>
+                </div>
+                <div class="update-list-box">
+                    <h2>Update List</h2>
+
+                    <div class="buttons-container">
+                        <button class="btn connect-btn">
+                            <span class="loader"></span>
+                            Connect now
+                        </button>
+
+                        <button class="btn cancel-btn">
+                            <span class="loader"></span>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-buttons">
+        <button onclick="goHome()" class="footer-btn">Exit</button>
+        <button class="footer-btn">Access Data</button>
+        <button class="footer-btn">Settings</button>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+
+</html>

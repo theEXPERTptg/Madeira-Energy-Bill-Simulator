@@ -1,0 +1,980 @@
+<<<<<<< Updated upstream
+/* ======================================================
+   1. GLOBAL LAYOUT & WRAPPERS
+   ====================================================== */
+=======
+/* --- LAYOUT WRAPPER --- */
+.simulation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #666; /* Move border here */
+    padding-bottom: 10px;
+}
+.subheader {
+    margin-top: 0;
+    border-bottom: 1px solid #666;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+>>>>>>> Stashed changes
+
+/* Main Wrapper */
+.simulation-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 50px;
+    width: 100%;
+}
+.simulation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+/* --- NEW LAYOUT: Main Column + Right Sidebar --- */
+.simulation-layout-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    /* gap: 20px; */
+    width: 95%;
+    max-width: 1500px; /* Increased max-width to fit sidebar */
+    margin-left: 100px;
+}
+
+/* Main Content Column (Left Side) */
+.main-column {
+    width: 100%;
+    max-width: 1100px; /* Takes remaining space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ======================================================
+   2. SIMULATION BOX STYLES
+   ====================================================== */
+
+.simulation-box {
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 15px;
+    border: 1px solid #444;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-sizing: border-box;
+}
+
+.simulation-box h1 {
+    margin-top: 0;
+    border-bottom: 1px solid #666;
+    padding-bottom: 10px;
+}
+
+.simulation-box h1 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 0;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: white;
+    color: black;
+    border-color: white;
+    transform: translateX(-5px);
+}
+
+/* ======================================================
+   3. SIDEBAR STYLES (RIGHT SIDE)
+   ====================================================== */
+
+.sidebar {
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+    top: 20px; /* Stick to top on scroll */
+
+    /* THEME: Matches Simulation Box */
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid #444;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    color: white;
+    padding: 20px;
+    max-height: 85vh; /* Prevent overflowing viewport */
+    overflow-y: auto; /* Scroll inside sidebar if needed */
+    z-index: 100;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: #777; }
+
+.sidebar-header {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #666;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #ffd700; /* Gold */
+}
+
+/* Category Buttons (Accordion) */
+.sidebar-category-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ecf0f1;
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.sidebar-category-btn:hover {
+    border-color: #ffd700;
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-category-btn.active {
+    background-color: rgba(255, 215, 0, 0.15); /* Low opacity gold */
+    border-color: #ffd700;
+    color: #ffd700;
+}
+
+.sidebar-category-btn .arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+}
+
+.sidebar-category-btn.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* Submenu Links */
+.sidebar-submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    margin-bottom: 5px;
+    padding-left: 10px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 8px 10px;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    border-left: 2px solid #444;
+    transition: all 0.2s;
+}
+
+.sidebar-link:hover {
+    color: white;
+    border-left-color: #ffd700;
+    background: linear-gradient(90deg, rgba(255,215,0,0.1), transparent);
+}
+
+.sidebar-link.active {
+    color: #ffd700;
+    border-left-color: #ffd700;
+    font-weight: bold;
+    background: linear-gradient(90deg, rgba(255,215,0,0.2), transparent);
+}
+
+/* ======================================================
+   4. STEP & CAROUSEL STYLES
+   ====================================================== */
+
+.step-content-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.visual-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 20px;
+}
+
+.input-column {
+    flex: 1.5;
+}
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.carousel-image-wrapper {
+    width: 220px;
+    height: 220px;
+    background-color: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    border: 2px solid #555;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.carousel-image-wrapper img {
+    max-width: 100%;
+    max-height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+}
+
+.carousel-label {
+    margin-top: 15px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #e0e0e0;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 200px;
+}
+
+.carousel-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s, color 0.2s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    color: #ffd700;
+    transform: scale(1.2);
+}
+
+/* ======================================================
+   5. INPUTS & FORM ELEMENTS
+   ====================================================== */
+
+.input-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.third-width {
+    flex: 1;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+    color: #ccc;
+    white-space: nowrap;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.input-group select {
+    background-color: #222;
+    cursor: pointer;
+}
+
+select option {
+    background-color: #222;
+    color: white;
+}
+
+/* Quantity Wrapper */
+.quantity-wrapper {
+    display: flex;
+    align-items: stretch;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.quantity-wrapper input {
+    border: none;
+    background: transparent;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: bold;
+    color: white;
+    flex: 1;
+    width: 40px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+}
+
+.quantity-wrapper input::-webkit-outer-spin-button,
+.quantity-wrapper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qty-btn {
+    width: 40px;
+    border: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 0.2s;
+}
+
+.qty-btn.minus { background-color: #8c3228; color: white; }
+.qty-btn.plus { background-color: #288c32; color: white; }
+
+.qty-btn:hover { filter: brightness(1.1); }
+.qty-btn:active { filter: brightness(0.9); }
+
+
+
+.schedule-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+}
+
+.tab-btn {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid #555;
+    color: #aaa;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+    border-radius: 8px;
+}
+
+.tab-btn:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #777;
+}
+
+.tab-btn.active {
+    color: #ffd700;
+    background-color: rgba(255, 215, 0, 0.1);
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+
+.season-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.season-content.active {
+    display: block;
+}
+
+/* Day Section Grid */
+.day-section {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 5px;
+    align-items: start;
+}
+
+.day-label {
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    border-bottom: 1px solid #444;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    padding-bottom: 2px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-input-col {
+    grid-column: 1;
+    width: 100% !important;
+}
+
+.schedule-chart-col {
+    grid-column: 2;
+    width: 100%;
+    height: 200px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid #444;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Time Slot Row */
+.time-slot-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 8px;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 5px 10px;
+    border-radius: 6px;
+    animation: fadeIn 0.3s ease;
+}
+
+.time-input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.time-input-group label {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.time-input-group input {
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Baloo 2', cursive;
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+}
+
+.remove-slot-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+.remove-slot-btn:hover {
+    transform: scale(1.1);
+    background-color: #ff3333;
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Add & Copy Buttons */
+.add-btn {
+    flex: 1;
+    background: transparent;
+    border: 1px dashed #777;
+    color: #aaa;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+}
+
+.add-btn:hover {
+    border-color: #ffd700;
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.copy-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #555;
+    color: #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.copy-btn:hover {
+    border-color: #fff;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ======================================================
+   7. SEASON FOOTER & NAVIGATION
+   ====================================================== */
+
+.season-footer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.season-actions-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+}
+
+.season-footer p {
+    margin: 0;
+    color: #888;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-right: 5px;
+}
+
+.season-footer-btns {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.copy-season-btn {
+    background-color: #ffd700; /* Gold */
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.copy-season-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.5) 100%);
+    transition: width 0s;
+    z-index: 1;
+}
+
+.copy-season-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.copy-season-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 215, 0, 0.2);
+    background-color: #ffca28;
+}
+
+.copy-season-btn:active {
+    transform: translateY(0);
+}
+
+.copy-season-btn.holding::before {
+    animation: fillProgress 0.3s linear forwards;
+}
+
+.copy-season-btn.hold-complete {
+    background-color: #a58c1b;
+    transform: scale(1.05);
+}
+
+@keyframes fillProgress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.copy-btn .icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+/* --- CHART BOX --- */
+.chart-box {
+    display: none;
+}
+
+/* --- SWITCH SEASON BTN (Secondary) --- */
+.switch-season-btn {
+    background-color: transparent;
+    border: 2px solid #ffd700;
+    color: #ffd700;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.switch-season-btn:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Navigation Buttons (Prev/Next) */
+.nav-buttons-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nav-btn {
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.next-btn {
+    background-color: #2e7d32; /* Green */
+}
+
+.next-btn:hover {
+    background-color: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+}
+
+.prev-btn {
+    background-color: #555; /* Grey */
+}
+
+.prev-btn:hover {
+    background-color: #777;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(100, 100, 100, 0.3);
+}
+
+/* ======================================================
+   8. OCCASIONAL MODE & HABITS
+   ====================================================== */
+
+.occasional-box {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #444;
+    margin-top: 20px;
+}
+
+.occasional-box h3 {
+    margin-top: 0;
+    color: #ffd700;
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.sentence-builder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #eee;
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #555;
+}
+
+.inline-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #ffd700;
+    color: #ffd700;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    text-align: center;
+    width: auto;
+    border-radius: 0;
+}
+
+.inline-input:focus {
+    outline: none;
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+.inline-input.small { width: 50px; }
+
+select.inline-input {
+    cursor: pointer;
+    background-color: #222;
+}
+
+.add-habit-btn {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+.add-habit-btn:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+}
+
+.habits-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-msg {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+}
+
+.habit-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #ffd700;
+    padding: 12px 15px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.delete-habit-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.delete-habit-btn:hover {
+    transform: scale(1.1);
+    background-color: #ff3333;
+}
+
+/* ======================================================
+   9. UTILITIES & ANIMATIONS
+   ====================================================== */
+
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tooltip for Overflow */
+.overflow-tooltip {
+    position: static;
+    width: 24px;
+    height: 24px;
+    background: #ff9800;
+    color: black;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-weight: bold;
+    cursor: help;
+    z-index: 10;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.overflow-tooltip.hidden { display: none !important; }
+
+.overflow-tooltip:hover::after {
+    content: "⚠️ Values include spillover from the previous day.";
+    position: absolute;
+    right: 30px;
+    top: 0;
+    width: 200px;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    border: 1px solid #777;
+    pointer-events: none;
+    text-align: left;
+}
+
+/* ======================================================
+   10. MEDIA QUERIES (RESPONSIVE)
+   ====================================================== */
+
+/* Mobile & Tablet adjustments */
+@media (max-width: 1100px) {
+    /* Stack layout vertically on smaller screens */
+    .simulation-layout-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Sidebar goes on top or bottom (adjust order if needed) */
+    .sidebar {
+        width: 100%;
+        position: static;
+        max-height: none;
+        margin-bottom: 20px;
+        /* box-shadow: none; */
+    }
+
+    .main-column {
+        width: 90vw;
+    }
+}
+
+@media (max-width: 900px) {
+    .day-section {
+        grid-template-columns: 1fr;
+    }
+    .schedule-chart-col {
+        grid-column: 1;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .season-footer-btns { flex-direction: column; width: 100%; }
+    .copy-season-btn, .switch-season-btn, .next-question-btn { width: 100%; justify-content: center; }
+
+    .input-row.compact-row {
+        flex-direction: column;
+    }
+
+    .step-content-wrapper {
+        flex-direction: column;
+    }
+
+    .visual-column {
+        position: static;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+}

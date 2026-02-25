@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation Results - Smart Energy Madeira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style-landing-page.css">
+    <link rel="stylesheet" href="../CSS/style-results.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../Images/SmartEnergyMadeira_logo_Upscaled.png" alt="Logo" class="logo">
+        </a>
+    </div>
+</header>
+
+<section class="results-wrapper">
+    <div class="results-box">
+        <div class="header-row">
+            <a href="simulation.html" class="back-btn">← Back to Simulation</a>
+            <h1>Plan Comparison</h1>
+            <a href="index.html" class="main-menu-btn">Main Menu</a>
+        </div>
+
+        <div class="subtitle-container">
+            <p class="subtitle">
+                Based on your calculated peak power:
+                <strong id="peak-power-display" style="color:#ffd700">-- kVA</strong>
+                <span class="info-icon-wrapper">
+                    <span class="info-icon">?</span>
+                    <span class="info-tooltip" id="peak-tooltip-content">
+                        Calculating...
+                    </span>
+                </span>
+            </p>
+        </div>
+
+        <div class="tariff-section">
+            <div class="tariff-grid" id="tariff-grid"></div>
+        </div>
+
+        <h2 style="text-align: center; margin-top: 20px; color: #aaa; border-top: 1px solid #444; padding-top: 20px;">Load Profiles & Color Coding</h2>
+
+        <div class="graph-controls">
+            <div class="control-group">
+                <span class="control-label">Cycle:</span>
+                <button class="graph-btn active" data-type="cycle" data-val="daily">Daily</button>
+                <button class="graph-btn" data-type="cycle" data-val="weekly">Weekly</button>
+            </div>
+            <div class="control-group">
+                <span class="control-label">Tariff:</span>
+                <button class="graph-btn active" data-type="tariff" data-val="simple">Simple</button>
+                <button class="graph-btn" data-type="tariff" data-val="bi">Bi-Time</button>
+                <button class="graph-btn" data-type="tariff" data-val="tri">Tri-Time</button>
+            </div>
+        </div>
+
+        <div class="graph-legend">
+            <span class="legend-item"><span class="dot blue"></span> Simple Rate</span>
+            <span class="legend-item"><span class="dot green"></span> Empty (Cheap)</span>
+            <span class="legend-item"><span class="dot yellow"></span> Full / Out of Empty</span>
+            <span class="legend-item"><span class="dot red"></span> Peak (Expensive)</span>
+        </div>
+
+        <div class="charts-grid" id="charts-container"></div>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../JS/results.js"></script>
+</body>
+</html>
